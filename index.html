@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BTX TECH | 50 Questões - Glomerulonefrite</title>
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#07101a;
+      --card:#0f1a2b;
+      --card2:#0c1626;
+      --text:#e9f1ff;
+      --muted:#b8c7e6;
+      --neon:#00ff88;
+      --neon2:#29b6ff;
+      --danger:#ff4d4d;
+      --ok:#00ff88;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 10px 40px rgba(0,0,0,.45);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(41,182,255,.20), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, rgba(0,255,136,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      padding:24px 14px 40px;
+    }
+    .wrap{max-width:1040px;margin:0 auto}
+    header{
+      display:flex; gap:16px; align-items:flex-start; justify-content:space-between;
+      padding:18px 18px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(15,26,43,.9), rgba(12,22,38,.9));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      position:sticky; top:10px; z-index:10;
+      backdrop-filter: blur(8px);
+    }
+    .brand{display:flex; flex-direction:column; gap:6px}
+    .brand .title{
+      font-size:18px; font-weight:800; letter-spacing:.4px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .pill{
+      font-size:12px; font-weight:700;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(0,255,136,.35);
+      color:var(--neon);
+      background:rgba(0,255,136,.08);
+    }
+    .subtitle{color:var(--muted); font-size:13px; line-height:1.3}
+    .meta{
+      display:flex; flex-direction:column; gap:10px; align-items:flex-end;
+      min-width:240px;
+    }
+    .stats{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+      font-size:12px; color:var(--muted);
+    }
+    .stat{
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+    }
+    .bar{
+      width:100%;
+      height:10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.07);
+      overflow:hidden;
+      border:1px solid var(--line);
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, var(--neon), var(--neon2));
+      border-radius:999px;
+      transition:width .25s ease;
+    }
+    .controls{
+      margin:18px 0 10px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center; justify-content:space-between;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      transition:transform .05s ease, background .2s ease, border .2s ease;
+    }
+    .btn:hover{background:rgba(255,255,255,.06)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{
+      border-color:rgba(0,255,136,.35);
+      background:rgba(0,255,136,.10);
+      color:var(--neon);
+    }
+    .btn.danger{
+      border-color:rgba(255,77,77,.35);
+      background:rgba(255,77,77,.10);
+      color:#ffd3d3;
+    }
+    .hint{color:var(--muted); font-size:12.5px}
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+      margin-top:10px;
+    }
+    .q{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(15,26,43,.92), rgba(12,22,38,.92));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+    }
+    .qhead{
+      display:flex; gap:10px; justify-content:space-between; align-items:flex-start;
+      margin-bottom:10px;
+    }
+    .qnum{
+      font-weight:900;
+      color:var(--neon);
+      font-size:14px;
+      letter-spacing:.4px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .tag{
+      font-size:11px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid rgba(41,182,255,.35);
+      background:rgba(41,182,255,.10);
+      color:#cfeeff;
+      white-space:nowrap;
+    }
+    .qtext{
+      color:var(--text);
+      line-height:1.45;
+      font-size:14px;
+      margin:0;
+    }
+    .opts{
+      margin-top:12px;
+      display:grid;
+      gap:10px;
+    }
+    .opt{
+      display:flex; gap:10px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      padding:12px;
+      border-radius:14px;
+      cursor:pointer;
+      transition:border .15s ease, background .15s ease, transform .05s ease;
+      user-select:none;
+    }
+    .opt:hover{border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.05)}
+    .opt:active{transform:translateY(1px)}
+    .opt input{margin-top:2px}
+    .letter{
+      width:28px; height:28px;
+      border-radius:10px;
+      display:grid; place-items:center;
+      font-weight:900;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--muted);
+      flex:0 0 auto;
+    }
+    .otxt{font-size:13.5px; line-height:1.35}
+    .feedback{
+      display:none;
+      margin-top:12px;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+    }
+    .feedback.ok{
+      border-color:rgba(0,255,136,.30);
+      background:rgba(0,255,136,.08);
+    }
+    .feedback.bad{
+      border-color:rgba(255,77,77,.28);
+      background:rgba(255,77,77,.08);
+    }
+    .fbtitle{
+      font-weight:900;
+      display:flex; align-items:center; gap:10px;
+      margin:0 0 8px;
+    }
+    .explain{
+      margin:0;
+      color:var(--text);
+      font-size:13px;
+      line-height:1.45;
+      border-left:4px solid rgba(0,255,136,.55);
+      padding-left:10px;
+    }
+    .ansline{
+      margin-top:10px;
+      font-size:12.5px;
+      color:var(--muted);
+    }
+    .footer{
+      margin-top:16px;
+      padding:14px 16px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.45;
+    }
+    .footer strong{color:var(--text)}
+    @media (max-width:680px){
+      header{flex-direction:column; align-items:stretch}
+      .meta{align-items:flex-start; min-width:auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="title">
+          BTX TECH <span class="pill">Banco de Questões</span>
+        </div>
+        <div class="subtitle">
+          50 questões nível prova sobre <strong>glomerulonefrite</strong> (após clicar, aparece correção + comentário).
+        </div>
+      </div>
+
+      <div class="meta">
+        <div class="stats">
+          <div class="stat">Respondidas: <strong id="done">0</strong>/50</div>
+          <div class="stat">Acertos: <strong id="hits">0</strong></div>
+          <div class="stat">Erros: <strong id="miss">0</strong></div>
+        </div>
+        <div class="bar" aria-label="Progresso"><div id="barFill"></div></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <button class="btn primary" id="btnShuffle">Reembaralhar alternativas</button>
+        <button class="btn" id="btnGabarito">Mostrar gabarito (no final)</button>
+        <button class="btn danger" id="btnReset">Zerar tentativas</button>
+      </div>
+      <div class="hint">Dica: cada recarregamento embaralha as alternativas (o gabarito “de letra” muda, mas a resposta correta continua correta).</div>
+    </div>
+
+    <div id="questions" class="grid"></div>
+
+    <div id="gabaritoBox" class="footer" style="display:none">
+      <strong>Gabarito (por número → resposta):</strong>
+      <div id="gabaritoText" style="margin-top:8px"></div>
+    </div>
+
+    <div class="footer">
+      <strong>Observação:</strong> Conteúdo educacional para estudo. Em contexto clínico real, condutas e terapias devem seguir protocolos locais, preceptoria e diretrizes atualizadas.
+    </div>
+  </div>
+
+<script>
+/* ========= UTIL ========= */
+const letters = ["A","B","C","D","E"];
+function shuffle(array){
+  const a = array.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function esc(s){
+  return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+}
+
+/* ========= BANCO 50 QUESTÕES (somente glomerulonefrite) =========
+   Cada questão: stem (enunciado), options (5), correct (texto exato de uma opção), explain (comentário).
+*/
+const bank = [
+  {
+    tag:"Pós-infecciosa",
+    stem:"Criança de 8 anos com edema periorbitário, hematúria macroscópica e PA elevada 2 semanas após faringite. C3 reduzido. Diagnóstico mais provável?",
+    options:[
+      "Nefropatia por IgA",
+      "Glomerulonefrite pós-estreptocócica",
+      "Doença de lesões mínimas",
+      "Nefropatia diabética",
+      "Amiloidose renal"
+    ],
+    correct:"Glomerulonefrite pós-estreptocócica",
+    explain:"Quadro nefrítico pós-infeccioso clássico (1–3 semanas após infecção estreptocócica), com consumo de complemento (C3 baixo) e hematúria + hipertensão."
+  },
+  {
+    tag:"IgA",
+    stem:"Hematúria recorrente que aparece 24–72 horas após IVAS (quase ‘junto’ da infecção) sugere:",
+    options:[
+      "Glomerulonefrite pós-estreptocócica",
+      "Glomerulonefrite membranosa",
+      "Nefropatia por IgA",
+      "Síndrome de Alport",
+      "Nefropatia por anti-GBM"
+    ],
+    correct:"Nefropatia por IgA",
+    explain:"Nefropatia por IgA costuma ocorrer em sincronia com infecção de vias aéreas (1–3 dias). A pós-estreptocócica tem latência maior (1–3 semanas)."
+  },
+  {
+    tag:"RPGN",
+    stem:"Paciente com queda rápida da função renal em semanas, hematúria, cilindros hemáticos e biópsia com crescentes. Essa síndrome é chamada de:",
+    options:[
+      "Síndrome nefrótica pura",
+      "Glomerulonefrite rapidamente progressiva",
+      "Nefropatia túbulo-intersticial",
+      "Insuficiência pré-renal funcional",
+      "Necrose papilar"
+    ],
+    correct:"Glomerulonefrite rapidamente progressiva",
+    explain:"RPGN = deterioração acelerada da TFG + sedimento urinário ativo + crescentes na biópsia (independe da etiologia: ANCA, anti-GBM, imune-complexos)."
+  },
+  {
+    tag:"Anti-GBM",
+    stem:"Homem com hemoptise, dispneia, hematúria e insuficiência renal aguda. Suspeita de síndrome de Goodpasture. Achado mais típico na imunofluorescência renal?",
+    options:[
+      "Depósitos granulares de IgA no mesângio",
+      "Padrão linear de IgG na membrana basal glomerular",
+      "Depósitos subepiteliais em ‘humps’",
+      "Depósitos de C1q difusos",
+      "Ausência total de imunodepósitos"
+    ],
+    correct:"Padrão linear de IgG na membrana basal glomerular",
+    explain:"Anti-GBM (Goodpasture) → IF com IgG linear ao longo da membrana basal glomerular. Clinicamente pode ter hemorragia alveolar."
+  },
+  {
+    tag:"ANCA",
+    stem:"Suspeita de vasculite ANCA com glomerulonefrite. Qual achado é mais esperado na imunofluorescência renal?",
+    options:[
+      "Depósito granular de IgG e C3 nas paredes capilares",
+      "Depósito mesangial dominante de IgA",
+      "Padrão pauci-imune (poucos ou nenhum depósito)",
+      "Depósitos de C1q predominantes",
+      "Depósitos subendoteliais em ‘tram-track’ obrigatoriamente"
+    ],
+    correct:"Padrão pauci-imune (poucos ou nenhum depósito)",
+    explain:"GN associada a ANCA costuma ser pauci-imune na IF e cursa com crescentes; é um clássico de prova."
+  },
+
+  /* 6 */
+  {
+    tag:"Complemento",
+    stem:"Qual cenário favorece mais glomerulonefrite por imunocomplexos com consumo de complemento?",
+    options:[
+      "ANCA-vasculite pauci-imune",
+      "Anti-GBM",
+      "Lúpus com nefrite proliferativa",
+      "Alport",
+      "Membrana basal fina"
+    ],
+    correct:"Lúpus com nefrite proliferativa",
+    explain:"Nefrite lúpica (imunocomplexos) frequentemente cursa com hipocomplementemia (C3/C4 baixos), além de anti-dsDNA elevado em atividade."
+  },
+
+  /* 7 */
+  {
+    tag:"Lúpus",
+    stem:"Paciente com LES, proteinúria, hematúria e queda de C3/C4. Melhor exame para classificar e guiar terapia da nefropatia?",
+    options:[
+      "Urocultura",
+      "Biópsia renal",
+      "USG de rins e vias",
+      "Cistoscopia",
+      "Teste de gravidez"
+    ],
+    correct:"Biópsia renal",
+    explain:"Em LES, a classe histológica (ISN/RPS) define prognóstico e tratamento (p.ex., proliferativa vs membranosa)."
+  },
+
+  /* 8 */
+  {
+    tag:"Pós-infecciosa",
+    stem:"Na glomerulonefrite pós-infecciosa clássica, qual achado ultraestrutural é lembrado como ‘assinatura’?",
+    options:[
+      "Depósitos subepiteliais em ‘humps’",
+      "Fibrilas ao acaso no mesângio",
+      "Espículas na membrana basal com depósitos subepiteliais difusos típicos de membranosa primária",
+      "Ruptura da MBG com IF linear",
+      "Ausência completa de depósitos"
+    ],
+    correct:"Depósitos subepiteliais em ‘humps’",
+    explain:"‘Humps’ subepiteliais (depósitos) são clássicos em GN pós-estreptocócica/pós-infecciosa."
+  },
+
+  /* 9 */
+  {
+    tag:"Sedimento urinário",
+    stem:"Qual achado urinário é mais específico de glomerulonefrite ativa (síndrome nefrítica)?",
+    options:[
+      "Leucocitúria isolada sem cilindros",
+      "Cilindros hemáticos",
+      "Cristais de oxalato",
+      "Glicosúria com normoglicemia",
+      "Nitrito positivo"
+    ],
+    correct:"Cilindros hemáticos",
+    explain:"Cilindros hemáticos sugerem sangramento glomerular (sedimento ‘ativo’) e são muito cobrados em prova."
+  },
+
+  /* 10 */
+  {
+    tag:"Nefrítica x nefrótica",
+    stem:"Qual combinação aponta mais para síndrome nefrítica (e não nefrótica)?",
+    options:[
+      "Proteinúria maciça (>3,5 g/dia) + hipoalbuminemia importante",
+      "Edema generalizado + hipercolesterolemia",
+      "Hematúria + hipertensão + queda de TFG",
+      "Lipídúria com corpos ovais gordurosos",
+      "Proteinúria seletiva e intensa isolada"
+    ],
+    correct:"Hematúria + hipertensão + queda de TFG",
+    explain:"Nefrítica: hematúria, cilindros hemáticos, hipertensão e redução de TFG. Nefrótica: proteinúria maciça, hipoalbuminemia, edema, hiperlipidemia."
+  },
+
+  /* 11 */
+  {
+    tag:"IgA / Púrpura de Henoch-Schönlein",
+    stem:"Criança com púrpura palpável em MMII, dor abdominal e hematúria. Qual glomerulopatia é mais provável?",
+    options:[
+      "Nefropatia por IgA",
+      "GN pós-estreptocócica",
+      "Anti-GBM",
+      "Alport",
+      "Nefrite intersticial medicamentosa"
+    ],
+    correct:"Nefropatia por IgA",
+    explain:"Púrpura de IgA (vasculite por IgA) frequentemente tem acometimento renal semelhante à nefropatia por IgA."
+  },
+
+  /* 12 */
+  {
+    tag:"MPGN / Hepatite",
+    stem:"Associação clássica entre hepatite C e qual padrão de glomerulonefrite?",
+    options:[
+      "Membranoproliferativa (especialmente com crioglobulinemia)",
+      "Lesões mínimas",
+      "Anti-GBM",
+      "Pauci-imune pura sem depósitos",
+      "Alport"
+    ],
+    correct:"Membranoproliferativa (especialmente com crioglobulinemia)",
+    explain:"Hepatite C pode se associar a crioglobulinemia mista e MPGN (consumo de complemento comum)."
+  },
+
+  /* 13 */
+  {
+    tag:"Crioglobulinemia",
+    stem:"Em crioglobulinemia associada a HCV com GN, um achado frequente é:",
+    options:[
+      "C3 e C4 persistentemente elevados",
+      "Hipocomplementemia (especialmente C4 baixo)",
+      "IF linear de IgG na MBG",
+      "Padrão pauci-imune obrigatório",
+      "Ausência de manifestações sistêmicas"
+    ],
+    correct:"Hipocomplementemia (especialmente C4 baixo)",
+    explain:"Crioglobulinemia pode cursar com consumo de complemento (muitas vezes C4 mais baixo), além de manifestações sistêmicas."
+  },
+
+  /* 14 */
+  {
+    tag:"Anti-GBM - manejo",
+    stem:"Tratamento de escolha (conceito) para anti-GBM com rápida perda de função renal e/ou hemorragia alveolar inclui:",
+    options:[
+      "Apenas diurético e restrição hídrica",
+      "Plasmaférese + imunossupressão",
+      "Apenas antibiótico por 10 dias",
+      "Apenas IECA",
+      "Apenas observação"
+    ],
+    correct:"Plasmaférese + imunossupressão",
+    explain:"Anti-GBM: remover autoanticorpos (plasmaférese) + suprimir produção (corticoide + agente imunossupressor) é o padrão clássico de prova."
+  },
+
+  /* 15 */
+  {
+    tag:"ANCA - manejo",
+    stem:"Indução de remissão na GN por ANCA grave (RPGN) costuma envolver, em linhas gerais:",
+    options:[
+      "Corticoide sistêmico + rituximabe ou ciclofosfamida",
+      "Somente anti-inflamatório não esteroidal",
+      "Somente hidratação",
+      "Somente antibiótico",
+      "Somente estatina"
+    ],
+    correct:"Corticoide sistêmico + rituximabe ou ciclofosfamida",
+    explain:"ANCA grave: indução com corticoide + rituximabe ou ciclofosfamida; depois manutenção (p.ex., azatioprina/rituximabe conforme caso)."
+  },
+
+  /* 16 */
+  {
+    tag:"Pós-infecciosa - evolução",
+    stem:"Na GN pós-estreptocócica, o complemento (C3) geralmente normaliza em:",
+    options:[
+      "24–48 horas",
+      "1 semana",
+      "6–8 semanas",
+      "12 meses obrigatoriamente",
+      "Nunca normaliza"
+    ],
+    correct:"6–8 semanas",
+    explain:"C3 baixo costuma retornar ao normal em ~6–8 semanas. Persistência prolongada levanta outras hipóteses (p.ex., C3 glomerulopatia)."
+  },
+
+  /* 17 */
+  {
+    tag:"C3 glomerulopatia",
+    stem:"Paciente com sedimento urinário ativo e C3 baixo persistente por meses após episódio ‘pós-infeccioso’. Isso sugere mais:",
+    options:[
+      "C3 glomerulopatia / disfunção da via alternativa",
+      "Alport",
+      "GN pauci-imune",
+      "Anti-GBM",
+      "Nefrite intersticial"
+    ],
+    correct:"C3 glomerulopatia / disfunção da via alternativa",
+    explain:"C3 persistentemente baixo por tempo prolongado sugere desregulação da via alternativa do complemento (C3 glomerulopatia)."
+  },
+
+  /* 18 */
+  {
+    tag:"Nefrite lúpica - pista",
+    stem:"Qual marcador costuma acompanhar atividade de nefrite lúpica proliferativa?",
+    options:[
+      "Elevação de anti-dsDNA e queda de complemento",
+      "Aumento de PSA",
+      "Aumento de troponina",
+      "Aumento de amilase",
+      "Hipercalcemia importante isolada"
+    ],
+    correct:"Elevação de anti-dsDNA e queda de complemento",
+    explain:"Atividade imunológica no LES renal: anti-dsDNA tende a subir e C3/C4 a cair."
+  },
+
+  /* 19 */
+  {
+    tag:"Membranoproliferativa",
+    stem:"Padrão ‘tram-track’ (duplicação de MBG) na microscopia óptica é mais típico de:",
+    options:[
+      "Membranoproliferativa",
+      "Lesões mínimas",
+      "Alport",
+      "Anti-GBM",
+      "Pauci-imune ANCA"
+    ],
+    correct:"Membranoproliferativa",
+    explain:"MPGN pode mostrar duplicação da membrana basal (‘tram-track’) por interposição mesangial e depósitos subendoteliais."
+  },
+
+  /* 20 */
+  {
+    tag:"Alport",
+    stem:"Jovem com hematúria persistente desde infância + perda auditiva neurossensorial. Diagnóstico mais provável?",
+    options:[
+      "Nefropatia por IgA",
+      "Síndrome de Alport",
+      "GN pós-estreptocócica",
+      "Anti-GBM",
+      "Vasculite ANCA"
+    ],
+    correct:"Síndrome de Alport",
+    explain:"Alport (colágeno IV) → hematúria desde cedo + perda auditiva ± alterações oculares."
+  },
+
+  /* 21 */
+  {
+    tag:"Membrana basal fina",
+    stem:"Hematúria microscópica persistente, função renal preservada, história familiar, sem hipertensão/proteinúria significativa. Diagnóstico provável?",
+    options:[
+      "Doença da membrana basal fina",
+      "Nefrite lúpica classe IV",
+      "GN rapidamente progressiva",
+      "Anti-GBM",
+      "Crioglobulinemia"
+    ],
+    correct:"Doença da membrana basal fina",
+    explain:"Membrana basal fina costuma cursar com hematúria microscópica benigna e TFG preservada."
+  },
+
+  /* 22 */
+  {
+    tag:"IgA - prognóstico",
+    stem:"Fator associado a pior prognóstico na nefropatia por IgA:",
+    options:[
+      "Ausência total de proteinúria",
+      "Hipertensão e proteinúria persistente",
+      "Hematúria macroscópica isolada única",
+      "Idade pediátrica apenas",
+      "ASLO elevado"
+    ],
+    correct:"Hipertensão e proteinúria persistente",
+    explain:"Na IgA, proteinúria persistente e hipertensão são marcadores fortes de progressão para DRC."
+  },
+
+  /* 23 */
+  {
+    tag:"Suporte (geral)",
+    stem:"Medida ‘base’ com melhor evidência para reduzir progressão em várias glomerulonefrites com proteinúria (quando indicado) é:",
+    options:[
+      "IECA/BRA para reduzir proteinúria e pressão intraglomerular",
+      "AINE diariamente",
+      "Furosemida em todos os pacientes como regra",
+      "Antibiótico profilático indefinido",
+      "Cálcio endovenoso semanal"
+    ],
+    correct:"IECA/BRA para reduzir proteinúria e pressão intraglomerular",
+    explain:"Controle pressórico e antiproteinúrico (IECA/BRA) é pilar do manejo de longo prazo em várias glomerulopatias."
+  },
+
+  /* 24 */
+  {
+    tag:"Pós-infecciosa - antibiótico",
+    stem:"Na GN pós-estreptocócica, antibiótico serve principalmente para:",
+    options:[
+      "Reverter imediatamente a lesão glomerular já instalada",
+      "Erradicar o foco estreptocócico e reduzir transmissão/recorrência",
+      "Aumentar complemento",
+      "Tratar vasculite ANCA",
+      "Substituir imunossupressão"
+    ],
+    correct:"Erradicar o foco estreptocócico e reduzir transmissão/recorrência",
+    explain:"A GN é mediada por imunocomplexos; antibiótico não ‘cura’ instantaneamente o glomérulo, mas erradica o estreptococo e previne disseminação."
+  },
+
+  /* 25 */
+  {
+    tag:"RPGN - classificação",
+    stem:"RPGN pode ser dividida em: anti-GBM, por imunocomplexos e pauci-imune. A pauci-imune está mais associada a:",
+    options:[
+      "ANCA-vasculites",
+      "Streptococcus pyogenes obrigatório",
+      "Depósitos mesangiais dominantes de IgA sempre",
+      "C1q predominante sempre",
+      "Depósitos subepiteliais em ‘humps’ sempre"
+    ],
+    correct:"ANCA-vasculites",
+    explain:"RPGN pauci-imune = tipicamente vasculites ANCA (GPA/MPA/EGPA)."
+  },
+
+  /* 26 */
+  {
+    tag:"Nefrite lúpica - membranosa",
+    stem:"No LES, paciente com síndrome nefrótica importante, sedimento pouco ativo, complemento nem sempre tão baixo. Uma possibilidade é:",
+    options:[
+      "Nefrite lúpica classe V (membranosa)",
+      "Anti-GBM",
+      "ANCA pauci-imune",
+      "Pós-estreptocócica típica",
+      "Alport"
+    ],
+    correct:"Nefrite lúpica classe V (membranosa)",
+    explain:"Classe V pode se apresentar mais como síndrome nefrótica e menos sedimento ativo do que as classes proliferativas."
+  },
+
+  /* 27 */
+  {
+    tag:"Goodpasture x ANCA",
+    stem:"Paciente com hemorragia alveolar + RPGN. Qual exame diferencia mais diretamente anti-GBM de ANCA?",
+    options:[
+      "ASLO",
+      "Anti-GBM sérico e padrão linear na IF",
+      "PCR para influenza",
+      "Glicemia de jejum",
+      "Cálcio sérico"
+    ],
+    correct:"Anti-GBM sérico e padrão linear na IF",
+    explain:"Anti-GBM: anticorpo específico e IF linear. ANCA: anticorpos ANCA e IF pauci-imune."
+  },
+
+  /* 28 */
+  {
+    tag:"Sedimento - dismorfismo",
+    stem:"Em hematúria de origem glomerular, as hemácias no sedimento tendem a ser:",
+    options:[
+      "Isomórficas em grande parte",
+      "Dismórficas (muitas vezes acantócitos)",
+      "Sempre ausentes",
+      "Sempre acompanhadas de bacteriúria",
+      "Sempre com nitrito positivo"
+    ],
+    correct:"Dismórficas (muitas vezes acantócitos)",
+    explain:"Hemácias dismórficas sugerem passagem pelo glomérulo. Isomórficas sugerem fonte urológica (pós-renal)."
+  },
+
+  /* 29 */
+  {
+    tag:"MPGN - complemento",
+    stem:"Na MPGN por imunocomplexos, é comum observar:",
+    options:[
+      "Complemento normal sempre",
+      "Hipocomplementemia (especialmente C3 baixo)",
+      "Padrão linear de IgG",
+      "Ausência de depósitos",
+      "Apenas IgA mesangial"
+    ],
+    correct:"Hipocomplementemia (especialmente C3 baixo)",
+    explain:"MPGN por imunocomplexos pode consumir complemento; C3 frequentemente reduzido."
+  },
+
+  /* 30 */
+  {
+    tag:"Pós-infecciosa - clínica",
+    stem:"Qual combinação é mais típica de GN pós-infecciosa?",
+    options:[
+      "Hematúria + hipertensão + oligúria com C3 baixo",
+      "Proteinúria maciça isolada com C3 normal",
+      "Hematúria 24h após IVAS com C3 normal",
+      "Hemoptise + IF pauci-imune",
+      "Hemoptise + IF linear"
+    ],
+    correct:"Hematúria + hipertensão + oligúria com C3 baixo",
+    explain:"Síndrome nefrítica pós-infecciosa: sedimento ativo, hipertensão, queda de TFG e C3 baixo."
+  },
+
+  /* 31 */
+  {
+    tag:"Histologia - crescents",
+    stem:"Crescentes na biópsia renal representam principalmente:",
+    options:[
+      "Proliferação de células epiteliais parietais + infiltração de macrófagos no espaço de Bowman",
+      "Depósito de gordura tubular",
+      "Necrose papilar",
+      "Fibrose medular exclusiva",
+      "Microcalcificações"
+    ],
+    correct:"Proliferação de células epiteliais parietais + infiltração de macrófagos no espaço de Bowman",
+    explain:"Crescentes = resposta a lesão glomerular grave com extravasamento de fibrina/mediadores para o espaço de Bowman."
+  },
+
+  /* 32 */
+  {
+    tag:"Clínica - urgência",
+    stem:"Em síndrome nefrítica com hipertensão importante e congestão (hipervolemia), a abordagem inicial mais coerente inclui:",
+    options:[
+      "Restrição de sal/água + diurético conforme volume e controle pressórico",
+      "AINE para ‘desinflamar o rim’",
+      "Reposição agressiva de soro sem avaliação",
+      "Suspender todo anti-hipertensivo sempre",
+      "Ignorar PA e focar só em antibiótico"
+    ],
+    correct:"Restrição de sal/água + diurético conforme volume e controle pressórico",
+    explain:"Manejo de suporte: controlar volume e PA (diurético, restrição), além de tratar etiologia quando indicada."
+  },
+
+  /* 33 */
+  {
+    tag:"ANCA - clínica",
+    stem:"Qual pista clínica favorece vasculite ANCA com GN?",
+    options:[
+      "Rinite/sinusite crônica, otite, hemoptise e insuficiência renal com sedimento ativo",
+      "Dor lombar mecânica isolada",
+      "Poliúria com hiperglicemia",
+      "Hematúria pós-exercício sem alterações",
+      "Edema com C3/C4 sempre altos"
+    ],
+    correct:"Rinite/sinusite crônica, otite, hemoptise e insuficiência renal com sedimento ativo",
+    explain:"GPA/vasculites ANCA podem cursar com via aérea superior, pulmão e rim (triadão clássico de prova)."
+  },
+
+  /* 34 */
+  {
+    tag:"Goodpasture - clínica",
+    stem:"Na síndrome anti-GBM (Goodpasture), a combinação clássica é:",
+    options:[
+      "Pulmão + rim (hemorragia alveolar + glomerulonefrite)",
+      "Coração + rim (IAM + hematúria)",
+      "Fígado + rim (icterícia + hematúria)",
+      "Intestino + rim (diarreia + hematúria)",
+      "Pele + rim (urticária + hematúria sempre)"
+    ],
+    correct:"Pulmão + rim (hemorragia alveolar + glomerulonefrite)",
+    explain:"Goodpasture = anti-GBM com hemorragia alveolar e RPGN."
+  },
+
+  /* 35 */
+  {
+    tag:"LES - IF",
+    stem:"Na nefrite lúpica, um conceito clássico de imunofluorescência é o padrão:",
+    options:[
+      "‘Full house’ (IgG, IgA, IgM, C3 e C1q)",
+      "Linear IgG exclusivo",
+      "Pauci-imune (sem depósitos)",
+      "IgA isolada mesangial sempre",
+      "Somente C3 na MBG"
+    ],
+    correct:"‘Full house’ (IgG, IgA, IgM, C3 e C1q)",
+    explain:"LES frequentemente tem padrão ‘full house’ na IF, muito cobrado em prova."
+  },
+
+  /* 36 */
+  {
+    tag:"IgA - biópsia",
+    stem:"Achado mais típico na imunofluorescência da nefropatia por IgA:",
+    options:[
+      "Depósitos mesangiais dominantes de IgA",
+      "Padrão linear de IgG",
+      "Ausência completa de depósitos",
+      "Depósitos subepiteliais em ‘humps’",
+      "Somente C1q subendotelial"
+    ],
+    correct:"Depósitos mesangiais dominantes de IgA",
+    explain:"IgA: depósito mesangial de IgA (± C3)."
+  },
+
+  /* 37 */
+  {
+    tag:"Pós-infecciosa - diferencial",
+    stem:"Hematúria 2 dias após IVAS e C3 normal → hipótese mais provável:",
+    options:[
+      "Nefropatia por IgA",
+      "GN pós-estreptocócica",
+      "C3 glomerulopatia",
+      "Crioglobulinemia",
+      "MPGN por HCV obrigatória"
+    ],
+    correct:"Nefropatia por IgA",
+    explain:"Tempo curto pós-IVAS e complemento usualmente normal favorecem IgA."
+  },
+
+  /* 38 */
+  {
+    tag:"RPGN - imunocomplexos",
+    stem:"RPGN por imunocomplexos pode ocorrer em:",
+    options:[
+      "LES e GN pós-infecciosa",
+      "Somente Alport",
+      "Somente membrana basal fina",
+      "Somente nefropatia diabética",
+      "Somente pielonefrite"
+    ],
+    correct:"LES e GN pós-infecciosa",
+    explain:"Imunocomplexos podem gerar crescents e quadro rapidamente progressivo (p.ex., LES classe IV, GN pós-infecciosa grave)."
+  },
+
+  /* 39 */
+  {
+    tag:"Hematuria glomerular",
+    stem:"A presença de qual achado reforça origem glomerular do sangramento?",
+    options:[
+      "Coágulos urinários grandes",
+      "Hemácias dismórficas e cilindros hemáticos",
+      "Nitrito positivo obrigatório",
+      "Dor suprapúbica intensa sempre",
+      "Cristalúria isolada"
+    ],
+    correct:"Hemácias dismórficas e cilindros hemáticos",
+    explain:"Dismorfismo e cilindros hemáticos são fortes marcadores de sangramento glomerular."
+  },
+
+  /* 40 */
+  {
+    tag:"MPGN - mecanismo",
+    stem:"Na MPGN por imunocomplexos, o principal local de depósito típico é:",
+    options:[
+      "Subendotelial e mesangial (com ativação de complemento)",
+      "Somente subepitelial e sem complemento",
+      "Somente linear na MBG",
+      "Somente intersticial",
+      "Somente papila renal"
+    ],
+    correct:"Subendotelial e mesangial (com ativação de complemento)",
+    explain:"MPGN por imunocomplexos frequentemente tem depósitos subendoteliais/mesangiais e pode cursar com hipocomplementemia."
+  },
+
+  /* 41 */
+  {
+    tag:"Nefrítica - edema",
+    stem:"O edema na síndrome nefrítica ocorre principalmente por:",
+    options:[
+      "Retenção de sódio e água por queda de TFG e ativação neuro-hormonal",
+      "Hipoalbuminemia severa obrigatória",
+      "Perda de proteínas digestivas",
+      "Hipercalcemia",
+      "Produção excessiva de eritropoetina"
+    ],
+    correct:"Retenção de sódio e água por queda de TFG e ativação neuro-hormonal",
+    explain:"Na nefrítica, edema é muito ligado a retenção hidrossalina; na nefrótica, hipoalbuminemia tem papel maior."
+  },
+
+  /* 42 */
+  {
+    tag:"Pós-infecciosa - exame",
+    stem:"Qual marcador sorológico pode ajudar na suspeita de infecção estreptocócica recente (dependendo do foco)?",
+    options:[
+      "ASLO/anti-DNase B",
+      "Anti-CCP",
+      "ANA isolado",
+      "Anti-mitocôndria",
+      "Troponina"
+    ],
+    correct:"ASLO/anti-DNase B",
+    explain:"ASLO e/ou anti-DNase B podem sugerir infecção estreptocócica recente (lembrando que sensibilidade varia conforme pele/faringe)."
+  },
+
+  /* 43 */
+  {
+    tag:"LES - decisão",
+    stem:"Em paciente com LES e suspeita de nefrite, qual achado mais ‘puxa’ para investigar rim com prioridade (ex.: biópsia conforme contexto)?",
+    options:[
+      "Sedimento ativo (hematúria/cilindros) e aumento de creatinina/proteinúria",
+      "Somente dor articular leve",
+      "Somente rash malar sem alteração urinária",
+      "Somente febre baixa isolada",
+      "Somente queda de vitamina D"
+    ],
+    correct:"Sedimento ativo (hematúria/cilindros) e aumento de creatinina/proteinúria",
+    explain:"Alteração urinária (sedimento ativo) + proteinúria/creatinina elevando sugere nefrite e exige avaliação dirigida."
+  },
+
+  /* 44 */
+  {
+    tag:"Anti-GBM x LES",
+    stem:"IF linear é típica de anti-GBM. Já IF ‘full house’ sugere mais:",
+    options:[
+      "LES (nefropatia lúpica)",
+      "ANCA pauci-imune",
+      "Alport",
+      "Membrana basal fina",
+      "Necrose tubular aguda"
+    ],
+    correct:"LES (nefropatia lúpica)",
+    explain:"LES: ‘full house’. Anti-GBM: linear. ANCA: pauci-imune."
+  },
+
+  /* 45 */
+  {
+    tag:"ANCA - IF",
+    stem:"Se a biópsia mostra crescents e imunofluorescência negativa ou mínima, a hipótese mais forte é:",
+    options:[
+      "Vasculite ANCA (pauci-imune)",
+      "Pós-estreptocócica típica",
+      "LES clássico ‘full house’",
+      "IgA mesangial dominante",
+      "Membranosa primária"
+    ],
+    correct:"Vasculite ANCA (pauci-imune)",
+    explain:"Crescentes + pauci-imune = ANCA até prova em contrário."
+  },
+
+  /* 46 */
+  {
+    tag:"Glomerulonefrite - complicações",
+    stem:"Uma complicação aguda temida em síndrome nefrítica intensa com hipervolemia é:",
+    options:[
+      "Edema agudo de pulmão e encefalopatia hipertensiva",
+      "Hipoglicemia grave obrigatória",
+      "Pancreatite por cálculo sempre",
+      "Crise tireotóxica",
+      "Insuficiência hepática fulminante"
+    ],
+    correct:"Edema agudo de pulmão e encefalopatia hipertensiva",
+    explain:"Hipertensão e sobrecarga volêmica podem levar a EAP e sintomas neurológicos (cefaleia, convulsão) por encefalopatia hipertensiva."
+  },
+
+  /* 47 */
+  {
+    tag:"IgA - manejo base",
+    stem:"Na nefropatia por IgA com proteinúria persistente, uma base terapêutica (quando indicada) é:",
+    options:[
+      "Controle pressórico + IECA/BRA (redução de proteinúria) e suporte",
+      "AINE contínuo",
+      "Antibiótico por 6 meses",
+      "Plasmaférese de rotina",
+      "Suspender sal e água sem controle de PA"
+    ],
+    correct:"Controle pressórico + IECA/BRA (redução de proteinúria) e suporte",
+    explain:"A primeira linha é otimizar suporte (PA, proteinúria com IECA/BRA, estilo de vida). Imunossupressão é caso selecionado."
+  },
+
+  /* 48 */
+  {
+    tag:"Pós-infecciosa - prognóstico",
+    stem:"Em geral, na GN pós-estreptocócica pediátrica, o prognóstico costuma ser:",
+    options:[
+      "Bom, com recuperação na maioria (seguindo monitorização)",
+      "Sempre evolução para DRC em 1 ano",
+      "Sempre necessidade de transplante",
+      "Sempre recorrente semanalmente",
+      "Sempre associada a hemoptise"
+    ],
+    correct:"Bom, com recuperação na maioria (seguindo monitorização)",
+    explain:"Em crianças, costuma evoluir bem. É essencial acompanhamento de PA, função renal e sedimento/proteinúria."
+  },
+
+  /* 49 */
+  {
+    tag:"RPGN - urgência",
+    stem:"Na suspeita de RPGN, a conduta mais alinhada com prova é:",
+    options:[
+      "Investigar rápido (sorologias + biópsia) e iniciar terapia conforme gravidade/etiologia",
+      "Esperar 3 meses para ver se melhora sozinho",
+      "Tratar apenas como ITU sem avaliação",
+      "Apenas analgesia e alta",
+      "Ignorar creatinina e focar só em hematúria"
+    ],
+    correct:"Investigar rápido (sorologias + biópsia) e iniciar terapia conforme gravidade/etiologia",
+    explain:"RPGN é emergência nefrológica: diagnóstico rápido (ANCA, anti-GBM, complemento, etc.) e tratamento precoce mudam desfecho."
+  },
+
+  /* 50 */
+  {
+    tag:"Resumo - diferencial rápido",
+    stem:"Qual par está corretamente associado (doença → achado típico)?",
+    options:[
+      "Anti-GBM → IF linear de IgG",
+      "ANCA → ‘full house’",
+      "IgA → ‘humps’ subepiteliais",
+      "Pós-infecciosa → pauci-imune",
+      "LES → IF linear exclusiva"
+    ],
+    correct:"Anti-GBM → IF linear de IgG",
+    explain:"Anti-GBM = linear IgG. ANCA = pauci-imune. IgA = mesangial IgA. Pós-infecciosa = ‘humps’ e complemento baixo. LES = ‘full house’."
+  }
+];
+
+/* ========= ESTADO ========= */
+let state = {
+  answers: Array(bank.length).fill(null), // {chosenText, correct:boolean, shown:boolean}
+  score: {hits:0, miss:0}
+};
+
+/* ========= RENDER ========= */
+function buildQuestions(){
+  const root = document.getElementById("questions");
+  root.innerHTML = "";
+
+  bank.forEach((q, idx) => {
+    const qid = `q_${idx}`;
+    // embaralha opções e mantém qual texto é correto
+    const shuffled = shuffle(q.options);
+    const correctText = q.correct;
+
+    const card = document.createElement("div");
+    card.className = "q";
+    card.id = qid;
+
+    const head = document.createElement("div");
+    head.className = "qhead";
+    head.innerHTML = `
+      <div class="qnum">Questão ${idx+1} <span class="pill">Glomerulonefrite</span></div>
+      <div class="tag">${esc(q.tag || "Glomerulonefrite")}</div>
+    `;
+    card.appendChild(head);
+
+    const text = document.createElement("p");
+    text.className = "qtext";
+    text.innerHTML = esc(q.stem);
+    card.appendChild(text);
+
+    const opts = document.createElement("div");
+    opts.className = "opts";
+
+    shuffled.forEach((optText, j) => {
+      const opt = document.createElement("label");
+      opt.className = "opt";
+      opt.innerHTML = `
+        <input type="radio" name="${qid}" />
+        <div class="letter">${letters[j]}</div>
+        <div class="otxt">${esc(optText)}</div>
+      `;
+      opt.addEventListener("click", () => onChoose(idx, optText, correctText, shuffled));
+      opts.appendChild(opt);
+    });
+
+    card.appendChild(opts);
+
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.innerHTML = `
+      <p class="fbtitle"></p>
+      <p class="explain"></p>
+      <div class="ansline"></div>
+    `;
+    card.appendChild(fb);
+
+    root.appendChild(card);
+  });
+
+  updateStats();
+  renderGabarito();
+}
+
+function onChoose(idx, chosenText, correctText, shuffled){
+  // impede recontagem se já respondeu
+  if(state.answers[idx]?.shown) return;
+
+  const correct = (chosenText === correctText);
+
+  state.answers[idx] = { chosenText, correct, shown:true };
+  if(correct) state.score.hits += 1; else state.score.miss += 1;
+
+  // mostrar feedback
+  const card = document.getElementById(`q_${idx}`);
+  const fb = card.querySelector(".feedback");
+  fb.style.display = "block";
+  fb.classList.toggle("ok", correct);
+  fb.classList.toggle("bad", !correct);
+
+  const title = fb.querySelector(".fbtitle");
+  title.textContent = correct ? "✔ Correto" : "✘ Errado";
+
+  const explain = fb.querySelector(".explain");
+  explain.textContent = bank[idx].explain;
+
+  // qual letra ficou a correta neste embaralhamento?
+  const correctLetter = letters[shuffled.indexOf(correctText)];
+  const chosenLetter = letters[shuffled.indexOf(chosenText)];
+  fb.querySelector(".ansline").textContent =
+    `Sua resposta: ${chosenLetter}. Gabarito: ${correctLetter}.`;
+
+  // bloquear mudanças (radio)
+  card.querySelectorAll("input[type=radio]").forEach(r => r.disabled = true);
+
+  updateStats();
+}
+
+function updateStats(){
+  const done = state.answers.filter(a => a && a.shown).length;
+  document.getElementById("done").textContent = done;
+  document.getElementById("hits").textContent = state.score.hits;
+  document.getElementById("miss").textContent = state.score.miss;
+  document.getElementById("barFill").style.width = `${Math.round((done / bank.length)*100)}%`;
+}
+
+function renderGabarito(){
+  // Como as alternativas embaralham, aqui mostramos o gabarito pelo TEXTO (não por letra).
+  const lines = bank.map((q,i) => `${i+1}) ${q.correct}`);
+  document.getElementById("gabaritoText").innerHTML = lines.map(esc).join("<br>");
+}
+
+/* ========= BOTÕES ========= */
+document.getElementById("btnShuffle").addEventListener("click", () => {
+  // Reembaralha alternativas: isso reinicia o layout, mas mantém o progresso/score?
+  // Pra não dar confusão, vamos pedir reset do progresso ao reembaralhar.
+  if(confirm("Reembaralhar vai reiniciar as respostas (para evitar inconsistência). Quer continuar?")){
+    resetAll();
+    buildQuestions();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  if(confirm("Zerar todas as tentativas e placar?")){
+    resetAll();
+    buildQuestions();
+    document.getElementById("gabaritoBox").style.display = "none";
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+});
+
+document.getElementById("btnGabarito").addEventListener("click", () => {
+  const box = document.getElementById("gabaritoBox");
+  box.style.display = (box.style.display === "none") ? "block" : "none";
+  if(box.style.display === "block"){
+    box.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+});
+
+function resetAll(){
+  state = {
+    answers: Array(bank.length).fill(null),
+    score: {hits:0, miss:0}
+  };
+}
+
+/* ========= INIT ========= */
+buildQuestions();
+</script>
+</body>
+</html>
